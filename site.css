@@ -74,7 +74,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .enroll{padding:48px 64px}.enroll .pick{margin-inline:auto}.enroll .nav{max-width:460px;margin-inline:auto}.enroll .optin{font-size:14px;line-height:1.6;margin:4px 0 0;color:var(--text)}.enroll .optin a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:700px){.enroll{padding:30px 22px}}
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}.enroll .picks .pick{margin:0}.enroll .half{width:240px;max-width:100%;margin-inline:auto}@media(max-width:860px){.picks{grid-template-columns:1fr;gap:12px}}
-.three-up{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;align-items:end}.enroll .states{grid-template-columns:repeat(4,1fr);max-height:230px}.enroll .chks{grid-template-columns:repeat(3,1fr)}@media(max-width:860px){.three-up{grid-template-columns:1fr}.enroll .states,.enroll .chks{grid-template-columns:1fr 1fr}}
+.enroll .states{grid-template-columns:repeat(4,1fr);max-height:230px}.enroll .chks{grid-template-columns:repeat(3,1fr)}@media(max-width:860px){.enroll .states,.enroll .chks{grid-template-columns:1fr 1fr}}
 .enroll [data-step=sign] .two-up{margin-top:24px}
 .enroll .sum{max-width:640px;margin:0 auto;gap:0;border:1px solid var(--line);border-radius:18px;padding:6px 22px}.sum dt,.sum dd{padding:11px 0}.sum dt{padding-right:20px}.sum dt:not(:first-child),.sum dt:not(:first-child)+dd{border-top:1px solid var(--line)}
 @media(max-width:600px){.enroll .sum{padding:4px 14px;font-size:14px}.sum dt{padding-right:12px}}
