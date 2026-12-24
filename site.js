@@ -14,3 +14,11 @@ menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expa
     location.reload();
   } catch (e) {}
 })();
+
+// Agent Login: design only until the Agent Backoffice is connected. Nothing typed here is sent or saved.
+const login = document.querySelector('.login-box');
+if (login) login.addEventListener('submit', e => {
+  e.preventDefault();
+  login.querySelector('#password').value = '';
+  login.querySelector('.login-msg').innerHTML = 'Online login isn’t open yet. For help, call <a href="tel:+18009857824">(800) 985-7824</a>.';
+});
