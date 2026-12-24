@@ -14,7 +14,6 @@ burger.addEventListener('click', () => setMenu(!document.body.classList.contains
 const toast = $('.toast'); let timer;
 const say = text => { toast.textContent = text; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; }, 3000); };
 document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', () => { setMenu(false); say(`${b.dataset.soon} hasn’t been designed yet.`); }));
-$('.top .find').addEventListener('submit', e => { e.preventDefault(); say('Search hasn’t been connected yet.'); });
 
 const boxes = [...document.querySelectorAll('.todo input')];
 const count = () => { const n = boxes.filter(b => !b.checked).length; if ($('#left')) $('#left').textContent = n ? `${n} left` : 'All done!'; };
@@ -36,3 +35,31 @@ const contact = (l, big) => {
 };
 const only = l => l.mailOnly ? '<small class="only">Email Only</small>' : '';
 const usd = n => '$' + n.toLocaleString('en-US');
+
+// Search
+{
+  const finder = $('.top .find'), input = finder.querySelector('input'), found = $('#found'), mag = $('.mag');
+  const link = f => f[2] === 'Page' ? f[1] : `backoffice-${f[2] === 'Lead' ? 'leads' : 'clients'}.html#who-${encodeURIComponent(f[0])}`;
+  const show = () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { found.hidden = true; return; }
+    const starts = f => f[0].toLowerCase().split(/[\s&]+/).some(w => w.startsWith(q)) ? 0 : 1;
+    const hits = FIND.filter(f => (f[0] + ' ' + (f[2] === 'Page' ? f[3] : f[1])).toLowerCase().includes(q)).sort((a, b) => starts(a) - starts(b)).slice(0, 7);
+    found.innerHTML = hits.map(f => `<a href="${esc(link(f))}"><span><b>${esc(f[0])}</b>${f[2] === 'Page' ? '' : esc(f[1])}</span><span class="tag ${f[2] === 'Lead' ? 'new' : f[2] === 'Client' ? 'ok' : 'bl'}">${f[2]}</span></a>`).join('') || '<p>Nothing found. Try a name, a city or a page.</p>';
+    found.hidden = false;
+  };
+  input.addEventListener('input', show); input.addEventListener('focus', show);
+  finder.addEventListener('submit', e => { e.preventDefault(); const a = !found.hidden && found.querySelector('a'); if (a) a.click(); });
+  finder.addEventListener('keydown', e => {
+    const all = [...found.querySelectorAll('a')], at = all.indexOf(document.activeElement);
+    if (e.key === 'Escape') { found.hidden = true; input.focus(); found.hidden = true; }
+    if (!found.hidden && all.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const n = at + (e.key === 'ArrowDown' ? 1 : -1); n < 0 ? input.focus() : all[Math.min(n, all.length - 1)].focus(); }
+  });
+  // The same page doesn't reload for a new # address, so do it here
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.found a, .drop a'); if (a && a.hash && a.pathname === location.pathname) { e.preventDefault(); location.hash = a.hash; location.reload(); }
+    if (!e.target.closest('.top .find, .mag')) { found.hidden = true; document.body.classList.remove('finding'); mag.setAttribute('aria-expanded', false); }
+  });
+  mag.addEventListener('click', () => { const on = document.body.classList.toggle('finding'); mag.setAttribute('aria-expanded', on); if (on) { setMenu(false); input.focus(); } });
+  $('#seen').addEventListener('click', () => { document.querySelectorAll('.un').forEach(x => x.classList.remove('un')); $('#bell em').hidden = true; $('#bell').setAttribute('aria-label', 'Notifications, none new'); });
+}
