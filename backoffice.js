@@ -2,8 +2,8 @@
 // Developer: require a secure login on the server before this page loads, then fill it from the database.
 const $ = s => document.querySelector(s);
 const now = new Date(), h = now.getHours();
-$('#day').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-$('#hi').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+if ($('#day')) $('#day').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+if ($('#hi')) $('#hi').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 
 const burger = $('.burger');
 const setMenu = open => { document.body.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; };
@@ -12,13 +12,13 @@ burger.addEventListener('click', () => setMenu(!document.body.classList.contains
 const toast = $('.toast'); let timer;
 const say = text => { toast.textContent = text; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; }, 3000); };
 document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', () => { setMenu(false); say(`${b.dataset.soon} hasn’t been designed yet.`); }));
-$('.find').addEventListener('submit', e => { e.preventDefault(); say('Search hasn’t been connected yet.'); });
+$('.top .find').addEventListener('submit', e => { e.preventDefault(); say('Search hasn’t been connected yet.'); });
 
 const boxes = [...document.querySelectorAll('.todo input')];
-const count = () => { const n = boxes.filter(b => !b.checked).length; $('#left').textContent = n ? `${n} left` : 'All done!'; };
+const count = () => { const n = boxes.filter(b => !b.checked).length; if ($('#left')) $('#left').textContent = n ? `${n} left` : 'All done!'; };
 boxes.forEach(b => b.addEventListener('change', count)); count();
 
-$('#copy').addEventListener('click', async () => {
+if ($('#copy')) $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText('https://' + $('#link').textContent); say('Your link is copied.'); }
   catch (e) { say('Couldn’t copy. Press and hold the link to copy it.'); }
 });
