@@ -49,7 +49,7 @@ const ENROLL_URL = '';
   };
   let id, sending = false;
   const submit = async () => {
-    if (!ENROLL_URL) { msg.textContent = 'Online enrollment isn’t open yet. Nothing was sent. Please call (800) 985-7824 to get started.'; return; }
+    if (!ENROLL_URL) { msg.textContent = 'Online enrollment isn’t open yet. Nothing was sent. Please call (800) 421-2041 to get started.'; return; }
     if (el('website').value) return finish(); // hidden field that only spam programs fill in
     if (sending) return;
     sending = true;
@@ -69,7 +69,7 @@ const ENROLL_URL = '';
       if (!res.ok && res.status !== 409) throw new Error(res.status); // 409: this enrollment was already saved
       finish();
     } catch (e) {
-      msg.textContent = 'We couldn’t send your enrollment. Please try again, or call (800) 985-7824.';
+      msg.textContent = 'We couldn’t send your enrollment. Please try again, or call (800) 421-2041.';
       $('[data-next]').textContent = 'Submit';
     }
     sending = false;
