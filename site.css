@@ -144,4 +144,3 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .paths+.voices{padding-top:40px}.paths:has(+.voices[hidden]){padding-bottom:120px}
 .voices .txt{flex:1;margin:0 0 26px}.voices .txt h3{font-size:22px;letter-spacing:-.03em;margin:0 0 8px}.voices .txt p{font-size:17px;line-height:1.6;margin:0}
 .voices .by{min-height:97px}.voices .by img{width:76px;height:76px}
-@media(min-width:901px){.voices .lead{grid-template-columns:1fr 1fr;row-gap:60px}.lead li:first-child{grid-column:1/-1;flex-direction:row-reverse;align-items:center;gap:48px;padding:56px 56px 48px 48px}.lead li:first-child blockquote{margin:0;font-size:20px}.lead li:first-child .by{flex:none;width:230px;flex-direction:column;text-align:center;border:0;padding:0}.lead li:first-child .by img{width:170px;height:170px;border:5px solid #fff;box-shadow:0 16px 34px -14px #243d9180}.lead li:first-child .by b{font-size:20px}}
