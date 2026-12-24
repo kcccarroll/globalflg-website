@@ -1,8 +1,10 @@
 // Agent Backoffice. Design only: sample data, nothing is saved or sent.
 // Developer: require a secure login on the server before this page loads, then fill it from the database.
 const $ = s => document.querySelector(s);
-const now = new Date(), h = now.getHours();
-if ($('#day')) $('#day').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+// The sample data is set on this day. Developer: change it to new Date().
+const TODAY = new Date(2026, 11, 28, 9, 5);
+const h = new Date().getHours();
+if ($('#day')) $('#day').textContent = TODAY.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 if ($('#hi')) $('#hi').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 
 const burger = $('.burger');

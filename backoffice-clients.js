@@ -34,7 +34,7 @@ const drawClient = c => {
   sheet.querySelector('.x').addEventListener('click', () => sheet.close());
   const redo = text => { drawClient(c); draw(); say(text); };
   // reviewDone
-  if (c.due) $('#rd').addEventListener('click', () => { c.due = false; c.review = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); c.log.unshift(['Yearly review done', c.review]); redo('Review marked as done.'); });
+  if (c.due) $('#rd').addEventListener('click', () => { c.due = false; c.review = TODAY.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); c.log.unshift(['Yearly review done', c.review]); redo('Review marked as done.'); });
   // addNote
   $('#nt').addEventListener('submit', e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; c.log.unshift(['Note', n]); redo('Note added.'); });
 };
@@ -73,3 +73,5 @@ $('#clear').addEventListener('click', () => { state.group = 0; $('#q').value = '
 draw();
 const from = location.hash.match(/^#hello-([0-2])$/);
 if (from) { history.replaceState(null, '', location.pathname); openHello(+from[1], CLIENTS[from[1]].moment[1]); }
+const person = decodeURIComponent(location.hash).match(/^#who-(.+)$/), found = person && CLIENTS.find(c => c.name === person[1]);
+if (found) { history.replaceState(null, '', location.pathname); drawClient(found); sheet.showModal(); }

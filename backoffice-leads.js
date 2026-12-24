@@ -56,7 +56,7 @@ const drawLead = l => {
   // setStep
   $('#mv').addEventListener('change', e => { l.step = +e.target.value; l.log.unshift(['Moved', `To ${STEPS[l.step]}`]); redo(`${l.name} moved to ${STEPS[l.step]}.`); $('#mv').focus(); });
   // setDate
-  $('#fd').addEventListener('submit', e => { e.preventDefault(); const d = new Date(e.target.d.value), today = d.toDateString() === new Date().toDateString(); l.next = (today ? 'Today' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); l.log.unshift(['Follow-up set', l.next]); redo('Follow-up set.'); });
+  $('#fd').addEventListener('submit', e => { e.preventDefault(); const d = new Date(e.target.d.value), today = d.toDateString() === TODAY.toDateString(); l.next = (today ? 'Today' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); l.log.unshift(['Follow-up set', l.next]); redo('Follow-up set.'); });
   // addNote
   $('#nt').addEventListener('submit', e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; l.log.unshift(['Note', n]); redo('Note added.'); });
 };
@@ -88,3 +88,5 @@ form.addEventListener('submit', e => {
 });
 draw();
 if (location.hash === '#add') { history.replaceState(null, '', location.pathname); openNew(); }
+const person = decodeURIComponent(location.hash).match(/^#who-(.+)$/), found = person && LEADS.find(l => l.name === person[1]);
+if (found) { history.replaceState(null, '', location.pathname); drawLead(found); sheet.showModal(); }
