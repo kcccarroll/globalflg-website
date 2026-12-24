@@ -22,3 +22,14 @@ if ($('#copy')) $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText('https://' + $('#link').textContent); say('Your link is copied.'); }
   catch (e) { say('Couldn’t copy. Press and hold the link to copy it.'); }
 });
+
+// Shared by the pages that list people.
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const initial = l => l.name.replace(/^The /, '')[0].toUpperCase();
+const contact = (l, big) => {
+  const one = (href, icon, label) => `<a class="${big ? 'btn line' : 'ct'}" href="${esc(href)}" aria-label="${label} ${esc(l.name)}" title="${label}">${ico(icon)}${big ? label : ''}</a>`;
+  const digits = l.phone.replace(/[^\d+]/g, '');
+  return (l.mailOnly ? '' : one('tel:' + digits, 'phone', 'Call') + one('sms:' + digits, 'text', 'Text')) + (l.email ? one('mailto:' + l.email, 'mail', 'Email') : '');
+};
+const only = l => l.mailOnly ? '<small class="only">Email Only</small>' : '';

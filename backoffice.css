@@ -114,3 +114,16 @@ dialog{border:0;padding:0;color:var(--text)}dialog::backdrop{background:#1a2a6c6
 .lt2 tbody tr{grid-template-columns:1fr auto;gap:8px 10px;padding:16px 0}.lt2 tbody td:nth-child(2),.lt2 tbody td{grid-row:auto;grid-column:auto;padding:0 0 0 48px;text-align:left}.lt2 tbody th{padding:0}.lt2 tbody td:nth-child(2){grid-column:1/-1;order:2}.lt2 tbody td:nth-child(4){padding:0}.lt2 tbody td:nth-child(5){grid-column:1/-1;order:3}.lt2 tbody td:last-child{grid-column:1/-1;grid-row:auto;order:4;padding-left:48px}
 .board{grid-auto-columns:78%}.two{grid-template-columns:1fr;gap:14px}.pop{padding:20px}.sheet{padding:20px;border-radius:0;width:100vw}}
 @media(max-width:400px){.sel{flex-basis:100%}}
+
+/* Clients */
+a.mini{text-decoration:none}.walk img{object-position:60% 15%}.first .mini{background:#fff}.first li:has(.mini){align-items:center}
+.pick.four>div{grid-template-columns:repeat(4,1fr)}.pick.four button:nth-child(2){background:#fff0c7}.pick.four button:nth-child(3){background:#ffe1dc}.pick.four button:nth-child(4){background:#d6f3e1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.loved{display:flex;flex-wrap:wrap;gap:8px}.loved li{background:#ffeae6;color:#7a2c22;font-weight:600;border-radius:20px;padding:6px 14px}
+.pol{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:#f3f6ff;border-radius:15px;padding:13px 16px;margin-bottom:8px}.pol b{grid-column:1/-1;color:var(--ink)}.pol small{font-weight:600}
+.rev{display:flex;align-items:center;justify-content:space-between;gap:12px}.rev .btn{padding:10px 16px;white-space:nowrap}
+.pop.small{width:520px}.small label+label{margin-top:16px}.hint{font-size:14px;margin-top:10px}
+@media(max-width:1279px){.cl th:nth-child(3),.cl td:nth-child(3){display:table-cell}.cl th:nth-child(4),.cl td:nth-child(4){display:none}}
+@media(max-width:760px){.pick.four>div{grid-template-columns:1fr 1fr}.pick.four button:last-child{grid-column:auto}.cl tbody td:nth-child(3){display:block;grid-column:1/-1;order:3}.cl tbody td:nth-child(5){order:3}}
+@media(max-width:400px){.first li:has(.mini){grid-template-columns:auto minmax(0,1fr)}.first .mini{grid-column:2;justify-self:start}.pick.four>div{grid-template-columns:repeat(2,minmax(0,1fr))}.first li .mini{margin:0}.lt2 .tags{gap:5px}}
+.find{min-width:0}@media(max-width:760px){thead{display:block;width:1px;height:1px;overflow:hidden}}@media(max-width:400px){.filters .sel{flex:1 1 100%}}
