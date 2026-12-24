@@ -1,4 +1,6 @@
-// Agent enrollment funnel. PREVIEW: answers stay in this page. Nothing is sent or saved until a secure system is connected in submit().
+// Agent enrollment funnel. Each enrollment is saved as one row in the FreedomLife database.
+// Fill in both values to open enrollment. Only the PUBLISHABLE key belongs here, never a secret key: visitors can add a row but can't read any.
+const ENROLL_DB = { url: '', key: '' };
 (() => {
   const form = document.querySelector('.enroll'), $ = q => form.querySelector(q), msg = $('.login-msg');
   const el = n => form.elements[n];
@@ -31,8 +33,6 @@
     $('.sum').replaceChildren(...rows.filter(r => r[1]).flatMap(([k, t]) => ['dt', 'dd'].map((tag, i) => Object.assign(document.createElement(tag), { textContent: i ? t : k }))));
   };
 
-  // Keep OPEN false until enrollments are really received somewhere; true shows the finish screen.
-  const OPEN = false;
   const finish = () => {
     form.querySelectorAll('fieldset,.bar,.count,.nav,.login-msg').forEach(e => { e.hidden = true; });
     $('.finish h1').textContent = `Thank you, ${el('first').value}!`;
@@ -43,7 +43,34 @@
     $('.finish').hidden = false;
     $('.finish h1').focus({ preventScroll: true }); scrollTo({ top: 0 });
   };
-  const submit = () => { if (OPEN) return finish(); msg.textContent = 'Online enrollment isn’t open yet. Nothing was sent. Please call (800) 985-7824 to get started.'; };
+  let id, sending = false;
+  const submit = async () => {
+    if (!ENROLL_DB.url || !ENROLL_DB.key) { msg.textContent = 'Online enrollment isn’t open yet. Nothing was sent. Please call (800) 985-7824 to get started.'; return; }
+    if (el('website').value) return finish(); // hidden field that only spam programs fill in
+    if (sending) return;
+    sending = true;
+    msg.textContent = '';
+    $('[data-next]').textContent = 'Sending…';
+    id = id || crypto.randomUUID(); // the same id on a retry, so nobody is enrolled twice
+    const v = n => el(n).value.trim(), yes = licensed(), list = n => [...form.querySelectorAll(`[name=${n}]:checked`)].map(i => i.value);
+    const row = {
+      id, first_name: v('first'), last_name: v('last'), email: v('email'), phone: v('phone'), home_state: v('state'), license_status: el('license').value,
+      licensed_states: yes ? list('states') : [], producer_number: yes ? v('npn') : '', years_selling: yes ? v('years') : '', carriers: yes ? list('carriers') : [],
+      license_timing: yes ? '' : v('timing'), weekly_hours: yes ? '' : v('hours'), sales_experience: yes ? '' : v('sales'),
+      text_consent: el('optin').checked, text_consent_wording: el('optin').checked ? $('.optin span').textContent : '',
+      documents_agreed: el('agree').checked ? [...form.querySelectorAll('.docs b')].map(b => b.textContent) : [], signature: v('signature'), signed_date: v('signed'),
+      referring_agent: window.agentRef ? window.agentRef() : ''
+    };
+    try {
+      const res = await fetch(`${ENROLL_DB.url}/rest/v1/enrollments`, { method: 'POST', headers: { apikey: ENROLL_DB.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row), signal: AbortSignal.timeout(20000) });
+      if (!res.ok && res.status !== 409) throw new Error(res.status); // 409: this enrollment was already saved
+      finish();
+    } catch (e) {
+      msg.textContent = 'We couldn’t send your enrollment. Please try again, or call (800) 985-7824.';
+      $('[data-next]').textContent = 'Submit';
+    }
+    sending = false;
+  };
 
   form.addEventListener('submit', e => {
     e.preventDefault();
