@@ -77,3 +77,4 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .three-up{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;align-items:end}.enroll .states{grid-template-columns:repeat(4,1fr);max-height:230px}.enroll .chks{grid-template-columns:repeat(3,1fr)}@media(max-width:860px){.three-up{grid-template-columns:1fr}.enroll .states,.enroll .chks{grid-template-columns:1fr 1fr}}
 .enroll [data-step=sign] .two-up{margin-top:24px}
 .enroll .sum{max-width:640px;margin:0 auto;gap:0;border:1px solid var(--line);border-radius:18px;padding:6px 22px}.sum dt,.sum dd{padding:11px 0}.sum dt{padding-right:20px}.sum dt:not(:first-child),.sum dt:not(:first-child)+dd{border-top:1px solid var(--line)}
+@media(max-width:600px){.enroll .sum{padding:4px 14px;font-size:14px}.sum dt{padding-right:12px}}
