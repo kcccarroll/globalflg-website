@@ -151,3 +151,5 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .reasons.ways li .go{text-decoration:none}
 .first .agent .at b{display:block;font-weight:600}.first .agent .at{line-height:1.5}
 @media(min-width:861px){.believe .wrap{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:60px}.believe ul{gap:28px 24px}}@media(min-width:861px) and (max-width:1199px){.believe ul{grid-template-columns:minmax(0,1fr);gap:18px}}
+.topics>div p.already{margin:22px 0 0;font-size:16px}
+@media(min-width:701px) and (max-width:960px){.ways li{padding-left:12px;padding-right:12px}.ways .go{font-size:14px;padding:12px 12px}}
