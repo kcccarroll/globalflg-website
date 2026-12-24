@@ -43,3 +43,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .partners h2{font-size:34px}.logos img{transform:scale(.8)}.logos{gap:14px 6px}.cover{padding:50px 0 70px}.lead-in h2,.opp h2{font-size:38px}.feature{padding:24px}.feature h3{font-size:27px}.label{font-size:11px}.cards,.perks,.perks.wide,.two-up{grid-template-columns:1fr}.cards h3{margin-top:22px}.opp{border-radius:28px;padding:34px 22px;margin-bottom:70px}.intro{padding:46px 0 34px}.lead-form{padding:24px 18px}.cta{padding:32px 24px;border-radius:26px;margin-bottom:70px}.cta h2{font-size:29px}.btn.white,.cta .btn{white-space:normal}}
 .lead-form fieldset{border:0;margin:0;padding:0;min-width:0}.lead-form fieldset:disabled{opacity:.5}.closed{background:var(--sky);color:var(--deep);padding:14px 18px;border-radius:14px;margin-bottom:22px;font-size:16px}
 .hero h1 em{white-space:nowrap}.split .faq{width:auto;margin:0;padding:0}.split .faq>h2{margin-top:0}.intro .note{margin-top:18px}.form-area .note a{white-space:nowrap}
+/* Header: logo, menu items and button share equal gaps */
+@media(min-width:981px){.head nav{display:contents}}
+/* Hero photo */
+.figbox{max-width:620px;margin-right:0;align-self:center;justify-self:end}
+@media(min-width:601px){.fig{--u:calc(100cqw/554);height:calc(490*var(--u))}.family{left:0;top:0;width:100%;border-radius:calc(36*var(--u))}.talk{left:calc(205*var(--u));top:calc(391*var(--u))}}
+@media(max-width:980px){.figbox{justify-self:center}}
