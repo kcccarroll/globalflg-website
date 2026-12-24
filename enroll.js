@@ -1,6 +1,11 @@
-// Agent enrollment funnel. Each enrollment is saved as one row in the FreedomLife database.
-// Fill in both values to open enrollment. Only the PUBLISHABLE key belongs here, never a secret key: visitors can add a row but can't read any.
-const ENROLL_DB = { url: '', key: '' };
+// Agent enrollment funnel (page: enroll.html).
+//
+// DEVELOPER: connect the database here. Set ENROLL_URL to an HTTPS endpoint you control. On Submit, the page POSTs one JSON object;
+// see `row` in submit() for every field. Reply 2xx when saved, or 409 if that `id` is already saved; the thank-you page then shows.
+// Any other reply asks the visitor to try again. The endpoint must validate every field and allow this site's origin (CORS).
+// Never put a database password or secret key in this file: every visitor can read it.
+// While ENROLL_URL is empty, nothing is sent and Submit says online enrollment isn't open yet.
+const ENROLL_URL = '';
 (() => {
   const form = document.querySelector('.enroll'), $ = q => form.querySelector(q), msg = $('.login-msg');
   const el = n => form.elements[n];
@@ -45,7 +50,7 @@ const ENROLL_DB = { url: '', key: '' };
   };
   let id, sending = false;
   const submit = async () => {
-    if (!ENROLL_DB.url || !ENROLL_DB.key) { msg.textContent = 'Online enrollment isn’t open yet. Nothing was sent. Please call (800) 985-7824 to get started.'; return; }
+    if (!ENROLL_URL) { msg.textContent = 'Online enrollment isn’t open yet. Nothing was sent. Please call (800) 985-7824 to get started.'; return; }
     if (el('website').value) return finish(); // hidden field that only spam programs fill in
     if (sending) return;
     sending = true;
@@ -62,7 +67,7 @@ const ENROLL_DB = { url: '', key: '' };
       referring_agent: window.agentRef ? window.agentRef() : ''
     };
     try {
-      const res = await fetch(`${ENROLL_DB.url}/rest/v1/enrollments`, { method: 'POST', headers: { apikey: ENROLL_DB.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row), signal: AbortSignal.timeout(20000) });
+      const res = await fetch(ENROLL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(row), signal: AbortSignal.timeout(20000) });
       if (!res.ok && res.status !== 409) throw new Error(res.status); // 409: this enrollment was already saved
       finish();
     } catch (e) {
