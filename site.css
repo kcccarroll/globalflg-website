@@ -115,3 +115,4 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .btn.agency{background:#fff;border:2px solid var(--blue);color:var(--blue);box-shadow:none}.btn.agency:hover{background:var(--blue);color:#fff}
 .cta .join{max-width:760px;font-size:27px;line-height:1.38;letter-spacing:-.022em;font-weight:600;text-wrap:balance}.cta.bright .btn{flex:none}@media(max-width:600px){.cta .join{font-size:22px}}
 .cta.bright .deco path:last-child{display:none}
+@media(max-width:380px){.cta.bright .btn{white-space:nowrap;padding-inline:20px}}
