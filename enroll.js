@@ -32,8 +32,7 @@ const ENROLL_URL = '';
   const summary = () => {
     const v = n => el(n).value;
     const rows = [['Name', `${v('first')} ${v('last')}`], ['Email', v('email')], ['Phone', v('phone')], ['State', v('state')], ['Licensed', v('license')]]
-      .concat(licensed() ? [['Licensed in', all('states')], ['Producer Number', v('npn')], ['Years selling', v('years')], ['Carriers', all('carriers')]]
-        : [['License timing', v('timing')], ['Time each week', v('hours')], ['Sales experience', v('sales')]])
+      .concat(licensed() ? [['Licensed in', all('states')], ['Producer Number', v('npn')], ['Years selling', v('years')], ['Carriers', all('carriers')]] : [])
       .concat([['Text messages', el('optin').checked ? 'Yes' : 'No'], ['Signed by', v('signature')], ['Date signed', v('signed')], ['Referring agent', window.agentRef ? window.agentRef() : '']]);
     $('.sum').replaceChildren(...rows.filter(r => r[1]).flatMap(([k, t]) => ['dt', 'dd'].map((tag, i) => Object.assign(document.createElement(tag), { textContent: i ? t : k }))));
   };
@@ -61,7 +60,6 @@ const ENROLL_URL = '';
     const row = {
       id, first_name: v('first'), last_name: v('last'), email: v('email'), phone: v('phone'), home_state: v('state'), license_status: el('license').value,
       licensed_states: yes ? list('states') : [], producer_number: yes ? v('npn') : '', years_selling: yes ? v('years') : '', carriers: yes ? list('carriers') : [],
-      license_timing: yes ? '' : v('timing'), weekly_hours: yes ? '' : v('hours'), sales_experience: yes ? '' : v('sales'),
       text_consent: el('optin').checked, text_consent_wording: el('optin').checked ? $('.optin span').textContent : '',
       documents_agreed: el('agree').checked ? [...form.querySelectorAll('.docs b')].map(b => b.textContent) : [], signature: v('signature'), signed_date: v('signed'),
       referring_agent: window.agentRef ? window.agentRef() : ''
