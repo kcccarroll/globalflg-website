@@ -1,0 +1,45 @@
+// Agent enrollment funnel. PREVIEW: answers stay in this page. Nothing is sent or saved until a secure system is connected in submit().
+(() => {
+  const form = document.querySelector('.enroll'), $ = q => form.querySelector(q), msg = $('.login-msg');
+  const el = n => form.elements[n];
+  const licensed = () => el('license').value === 'Yes';
+  const path = () => ['about', 'license', licensed() ? 'licensed' : 'new', 'sign', 'check'];
+  const all = n => [...form.querySelectorAll(`[name=${n}]:checked`)].map(i => i.value).join(', ');
+  const step = n => $(`[data-step=${n}]`);
+  let at = 0;
+
+  const show = (i, focus = true) => {
+    at = i;
+    const steps = path(), name = steps[at];
+    form.querySelectorAll('fieldset').forEach(f => { f.hidden = f.dataset.step !== name; });
+    msg.textContent = '';
+    $('.count').textContent = `Step ${at + 1} of ${steps.length}`;
+    $('.bar i').style.width = `${(at + 1) / steps.length * 100}%`;
+    $('[data-back]').hidden = at === 0;
+    $('[data-next]').textContent = name === 'check' ? 'Submit' : 'Continue';
+    if (name === 'check') summary();
+    if (focus) { step(name).querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
+  };
+
+  const summary = () => {
+    const v = n => el(n).value;
+    const rows = [['Name', `${v('first')} ${v('last')}`], ['Email', v('email')], ['Phone', v('phone')], ['State', v('state')], ['Licensed', v('license')]]
+      .concat(licensed() ? [['Licensed in', all('states')], ['Producer Number', v('npn')], ['Years selling', v('years')], ['Carriers', all('carriers')]]
+        : [['License timing', v('timing')], ['Time each week', v('hours')], ['Sales experience', v('sales')]])
+      .concat([['Signed by', v('signature')], ['Referring agent', window.agentRef ? window.agentRef() : '']]);
+    $('.sum').replaceChildren(...rows.filter(r => r[1]).flatMap(([k, t]) => ['dt', 'dd'].map((tag, i) => Object.assign(document.createElement(tag), { textContent: i ? t : k }))));
+  };
+
+  const submit = () => { msg.textContent = 'Online enrollment isn’t open yet. Nothing was sent. Please call (800) 985-7824 to get started.'; };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = path()[at];
+    const bad = [...step(name).querySelectorAll('input,select')].find(i => !i.checkValidity());
+    if (bad) return bad.reportValidity();
+    if (name === 'licensed' && !all('states')) { msg.textContent = 'Choose at least one state where you’re licensed.'; return; }
+    name === 'check' ? submit() : show(at + 1);
+  });
+  $('[data-back]').addEventListener('click', () => show(at - 1));
+  show(0, false);
+})();

@@ -16,9 +16,16 @@ menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expa
 })();
 
 // Agent Login: design only until the Agent Backoffice is connected. Nothing typed here is sent or saved.
-const login = document.querySelector('.login-box');
+const login = document.querySelector('.login-box:not(.enroll)');
 if (login) login.addEventListener('submit', e => {
   e.preventDefault();
   login.querySelector('#password').value = '';
   login.querySelector('.login-msg').innerHTML = 'Online login isn’t open yet. For help, call <a href="tel:+18009857824">(800) 985-7824</a>.';
 });
+
+// Personal agent links: any page opened with ?ref=CODE remembers that agent's code for the enrollment page.
+window.agentRef = () => { try { return localStorage.getItem('agentRef') || ''; } catch (e) { return ''; } };
+try {
+  const ref = new URLSearchParams(location.search).get('ref');
+  if (ref && /^[A-Za-z0-9-]{2,30}$/.test(ref)) localStorage.setItem('agentRef', ref);
+} catch (e) {}
