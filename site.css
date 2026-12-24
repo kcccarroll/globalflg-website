@@ -73,3 +73,4 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .login.light{background:radial-gradient(circle at 90% 0,#d3dffb 0,#d3dffb00 45%),radial-gradient(circle at 0 100%,#dbe5fc 0,#dbe5fc00 45%),#f5f7fc}.login.light .rings{stroke:#243d9124}.login.light .login-box{border:1px solid #e1e7f6;box-shadow:0 30px 60px -30px #243d9155}
 .enroll{padding:48px 64px}.enroll .pick{margin-inline:auto}.enroll .nav{max-width:460px;margin-inline:auto}.enroll .optin{font-size:14px;line-height:1.6;margin:4px 0 0;color:var(--text)}.enroll .optin a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:700px){.enroll{padding:30px 22px}}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}.enroll .picks .pick{margin:0}.enroll .half{max-width:460px;margin-inline:auto}@media(max-width:860px){.picks{grid-template-columns:1fr;gap:12px}}
