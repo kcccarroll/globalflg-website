@@ -142,3 +142,4 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 @media(max-width:900px){.voices{margin-bottom:70px}.voices h2{font-size:34px}.voices ul{grid-template-columns:minmax(0,1fr);gap:52px;max-width:560px;margin:auto}}
 .carriers+.voices{margin-top:0}.carriers:has(+.voices:not([hidden])){padding-bottom:104px}
 .paths+.voices{padding-top:40px}.paths:has(+.voices[hidden]){padding-bottom:120px}
+.start{text-align:center;margin-top:0;margin-bottom:110px}.paths:has(+.voices[hidden]){padding-bottom:56px}.voices:has(+.start){margin-bottom:56px}@media(max-width:760px){.start{margin-bottom:70px}.paths:has(+.voices[hidden]){padding-bottom:40px}}
