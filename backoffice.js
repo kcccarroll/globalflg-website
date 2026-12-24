@@ -33,3 +33,4 @@ const contact = (l, big) => {
   return (l.mailOnly ? '' : one('tel:' + digits, 'phone', 'Call') + one('sms:' + digits, 'text', 'Text')) + (l.email ? one('mailto:' + l.email, 'mail', 'Email') : '');
 };
 const only = l => l.mailOnly ? '<small class="only">Email Only</small>' : '';
+const usd = n => '$' + n.toLocaleString('en-US');
