@@ -60,7 +60,7 @@ const ENROLL_URL = '';
     const row = {
       id, first_name: v('first'), last_name: v('last'), email: v('email'), phone: v('phone'), home_state: v('state'), license_status: el('license').value,
       licensed_states: yes ? list('states') : [], producer_number: yes ? v('npn') : '', years_selling: yes ? v('years') : '', carriers: yes ? list('carriers') : [],
-      text_consent: el('optin').checked, text_consent_wording: el('optin').checked ? $('.optin span').textContent : '',
+      terms_agreed: el('terms').checked, text_consent: el('optin').checked, text_consent_wording: el('optin').checked ? $('.sms span').textContent : '',
       documents_agreed: el('agree').checked ? [...form.querySelectorAll('.docs b')].map(b => b.textContent) : [], signature: v('signature'), signed_date: v('signed'),
       referring_agent: window.agentRef ? window.agentRef() : ''
     };
