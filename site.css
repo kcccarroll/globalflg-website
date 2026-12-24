@@ -49,4 +49,4 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 .say{padding-top:0;align-self:center}.hero .btns{margin-bottom:0}
 .faq p a,.reach a,.closed a{color:var(--blue);font-weight:600}.reach{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:100px}.reach>div{background:var(--soft);border:1px solid #e4e8f4;border-radius:22px;padding:30px}.reach h2{font-size:23px;line-height:1.2;margin-bottom:10px}
 @media(max-width:600px){.reach{grid-template-columns:1fr;gap:14px;padding-bottom:60px}.cols{flex-wrap:wrap;justify-content:space-evenly;gap:32px 20px}.cols>div:first-child{width:100%}}
-.partners:not(.inner){padding-bottom:80px}@media(max-width:600px){.partners:not(.inner){padding-bottom:50px}}
+.partners:not(.inner){padding-bottom:136px}@media(max-width:600px){.partners:not(.inner){padding-bottom:84px}}
