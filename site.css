@@ -75,3 +75,4 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 @media(max-width:700px){.enroll{padding:30px 22px}}
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}.enroll .picks .pick{margin:0}.enroll .half{width:240px;max-width:100%;margin-inline:auto}@media(max-width:860px){.picks{grid-template-columns:1fr;gap:12px}}
 .three-up{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;align-items:end}.enroll .states{grid-template-columns:repeat(4,1fr);max-height:230px}.enroll .chks{grid-template-columns:repeat(3,1fr)}@media(max-width:860px){.three-up{grid-template-columns:1fr}.enroll .states,.enroll .chks{grid-template-columns:1fr 1fr}}
+.enroll [data-step=sign] .two-up{margin-top:24px}

@@ -17,6 +17,7 @@
     $('.bar i').style.width = `${(at + 1) / steps.length * 100}%`;
     $('[data-back]').hidden = at === 0;
     $('[data-next]').textContent = name === 'check' ? 'Submit' : 'Continue';
+    if (name === 'sign') el('signed').value = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     if (name === 'check') summary();
     if (focus) { step(name).querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   };
@@ -26,7 +27,7 @@
     const rows = [['Name', `${v('first')} ${v('last')}`], ['Email', v('email')], ['Phone', v('phone')], ['State', v('state')], ['Licensed', v('license')]]
       .concat(licensed() ? [['Licensed in', all('states')], ['Producer Number', v('npn')], ['Years selling', v('years')], ['Carriers', all('carriers')]]
         : [['License timing', v('timing')], ['Time each week', v('hours')], ['Sales experience', v('sales')]])
-      .concat([['Text messages', el('optin').checked ? 'Yes' : 'No'], ['Signed by', v('signature')], ['Referring agent', window.agentRef ? window.agentRef() : '']]);
+      .concat([['Text messages', el('optin').checked ? 'Yes' : 'No'], ['Signed by', v('signature')], ['Date signed', v('signed')], ['Referring agent', window.agentRef ? window.agentRef() : '']]);
     $('.sum').replaceChildren(...rows.filter(r => r[1]).flatMap(([k, t]) => ['dt', 'dd'].map((tag, i) => Object.assign(document.createElement(tag), { textContent: i ? t : k }))));
   };
 
