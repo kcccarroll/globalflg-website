@@ -51,6 +51,6 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 48
 @media(max-width:600px){.reach{grid-template-columns:1fr;gap:14px;padding-bottom:60px}.cols{flex-wrap:wrap;justify-content:space-evenly;gap:32px 20px}.cols>div:first-child{width:100%}}
 .partners:not(.inner){padding-bottom:136px}@media(max-width:600px){.partners:not(.inner){padding-bottom:84px}}
 
-.opp{align-items:center;background:radial-gradient(circle at 88% 8%,#4a6bd6 0,#4a6bd600 48%),radial-gradient(circle at 4% 100%,#3557bd 0,#3557bd00 45%),linear-gradient(135deg,#243d91,#121f4d);box-shadow:0 30px 60px -28px #121f4d99}.opp h2{color:#fff}.opp h2+p{color:#e3e9fb}.opp .eyebrow{color:#c3d1fa}.opp .rings{stroke:#ffffff33}
+.opp h2{margin-top:0}.opp{align-items:center;background:radial-gradient(circle at 88% 8%,#4a6bd6 0,#4a6bd600 48%),radial-gradient(circle at 4% 100%,#3557bd 0,#3557bd00 45%),linear-gradient(135deg,#243d91,#121f4d);box-shadow:0 30px 60px -28px #121f4d99}.opp h2{color:#fff}.opp h2+p{color:#e3e9fb}.opp .eyebrow{color:#c3d1fa}.opp .rings{stroke:#ffffff33}
 .opp .btn.line{border-color:#ffffff99;color:#fff}.opp .btn.line:hover{background:#fff;border-color:#fff;color:var(--blue)}
 .opp .perks>div{box-shadow:0 16px 30px -16px #0a133999}.opp .perks .i{width:52px;height:52px;padding:12px;border-radius:15px;background:linear-gradient(135deg,#3f60c9,#243d91);color:#fff}.opp .perks p{color:var(--text)}
