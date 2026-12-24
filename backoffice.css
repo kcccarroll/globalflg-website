@@ -230,3 +230,5 @@ a.mini{text-decoration:none}.walk img{object-position:60% 15%}.first .mini{backg
 .days .btn .i{color:inherit}
 .un a{padding-right:28px}
 @media print{main{zoom:.82}.cgrid{grid-template-columns:1.1fr 1fr!important;gap:20px}.card{padding:0!important}}
+.lg{display:grid;place-items:center;flex:none;width:132px;height:58px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px 12px}.lg img{max-width:100%;max-height:40px}
+@media(max-width:760px){.rows .lg{width:100px;height:50px;padding:6px 8px}.rows .lg+div{flex-basis:calc(100% - 116px)}.rows .lg+div+*{margin-left:114px}}

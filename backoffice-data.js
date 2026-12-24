@@ -1,6 +1,14 @@
 // Sample clients and policies used by more than one Backoffice page. Everyone here is made up.
 // Developer: load these from the database after login. Never write real people into this file.
 const T = 'Term Life', W = 'Whole Life', U = 'Indexed Universal Life', F = 'Final Expense', C = 'Children’s Life';
+// Our carriers: [name, logo, what they sell]. Check these product lists with each carrier before launch.
+const CARRIERS = [
+  ['North American', 'north-american', [T, U]],
+  ['Mutual of Omaha', 'mutual-of-omaha', [T, U, F, C]],
+  ['National Life Group', 'national-life', [T, W, U]],
+  ['F&G', 'fg', [U]],
+  ['Corebridge', 'corebridge', [T, U, F]],
+];
 // name, city, client since, phone ending, [policy, coverage, yearly premium], loved ones, last review, flags
 const CLIENTS = [
   ['Angela R.', 'Atlanta, GA', 'Dec 2026', 44, [[T, 500000, 1320]], ['Daniel, husband', 'Mia, 9', 'Leo, 6'], 'Dec 2026', { moment: ['Turns 40 tomorrow', 'birthday'] }],
@@ -25,9 +33,9 @@ const CLIENTS = [
 
 // Applications that aren't policies yet: name, city, phone ending, policy, coverage, yearly premium, carrier, step, next, what's needed
 const APPS = [
-  ['Denise W.', 'Atlanta, GA', 39, W, 175000, 1980, 'Carrier B', 0, 'Get her signature', 'Denise’s application is ready to sign.'],
-  ['Alicia H.', 'Columbus, GA', 42, T, 400000, 890, 'Carrier A', 1, 'Send one more form', 'The carrier asked for one more form.'],
-  ['Robert & Lynn P.', 'Mobile, AL', 40, U, 300000, 3600, 'Carrier C', 1, 'Carrier is reviewing', ''],
-  ['Tony G.', 'Orlando, FL', 41, T, 500000, 1150, 'Carrier A', 1, 'Health exam Wednesday', ''],
-  ['Frank N.', 'Dothan, AL', 43, F, 15000, 720, 'Carrier D', 1, 'Carrier is reviewing', ''],
+  ['Denise W.', 'Atlanta, GA', 39, W, 175000, 1980, 'National Life Group', 0, 'Get her signature', 'Denise’s application is ready to sign.'],
+  ['Alicia H.', 'Columbus, GA', 42, T, 400000, 890, 'Corebridge', 1, 'Send one more form', 'The carrier asked for one more form.'],
+  ['Robert & Lynn P.', 'Mobile, AL', 40, U, 300000, 3600, 'North American', 1, 'Carrier is reviewing', ''],
+  ['Tony G.', 'Orlando, FL', 41, T, 500000, 1150, 'Corebridge', 1, 'Health exam Wednesday', ''],
+  ['Frank N.', 'Dothan, AL', 43, F, 15000, 720, 'Mutual of Omaha', 1, 'Carrier is reviewing', ''],
 ];

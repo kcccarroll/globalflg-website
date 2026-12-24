@@ -5,7 +5,7 @@ const TAG = ['bl', 'wt', 'pu', 'ok', 'new'];
 const NOW = 'Dec 2026', GOAL = 12000;
 const MONTHS = [['Jan', 2900], ['Feb', 3350], ['Mar', 3100], ['Apr', 4600], ['May', 3900], ['Jun', 4850], ['Jul', 4200], ['Aug', 5650], ['Sep', 5100], ['Oct', 7300], ['Nov', 7900], ['Dec', 0]];
 const mail = n => n.toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '') + '@example.com';
-const CARRIER = { [T]: 'Carrier A', [W]: 'Carrier B', [U]: 'Carrier C', [F]: 'Carrier D', [C]: 'Carrier B' };
+const CARRIER = { [T]: 'Corebridge', [W]: 'National Life Group', [U]: 'North American', [F]: 'Mutual of Omaha', [C]: 'Mutual of Omaha' };
 const POLICIES = [
   ...APPS.map(([name, city, ph, kind, cov, prem, car, step, next, need]) => ({ name, city, kind, cov, prem, car, step, next, need, date: NOW, phone: `(205) 555-01${ph}`, email: mail(name), log: [['Application started', NOW]] })),
   ...CLIENTS.flatMap(c => c.pol.map(([kind, cov, prem]) => {
@@ -68,10 +68,13 @@ $('#clear').addEventListener('click', () => { state.step = null; $('#q').value =
 
 const pop = $('#new'), form = pop.querySelector('form');
 $('#people').innerHTML = [...new Set(POLICIES.map(p => p.name))].map(n => `<option value="${esc(n)}">`).join('');
-const openNew = () => { form.reset(); $('.err').textContent = ''; pop.showModal(); };
+// Only offer carriers that sell the policy they picked
+const offer = () => { const was = form.car.value, list = CARRIERS.filter(c => !form.kind.value || c[2].includes(form.kind.value)).map(c => c[0]); form.car.innerHTML = '<option value="">Choose one</option>' + list.map(c => `<option>${esc(c)}</option>`).join(''); form.car.value = list.includes(was) ? was : list.length === 1 ? list[0] : ''; };
+const openNew = () => { form.reset(); offer(); $('.err').textContent = ''; pop.showModal(); };
 $('#add').addEventListener('click', openNew);
 pop.querySelectorAll('.x').forEach(b => b.addEventListener('click', () => pop.close()));
 // addPolicy
+form.kind.addEventListener('change', offer);
 form.addEventListener('submit', e => {
   e.preventDefault();
   const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
