@@ -37,19 +37,28 @@ if (peek) peek.addEventListener('click', () => {
   box.type = show ? 'text' : 'password'; peek.textContent = show ? 'Hide' : 'Show'; peek.setAttribute('aria-pressed', show); box.focus();
 });
 
-// Platform page: the practice card that turns over, and the coverage sliders
-const turn = document.querySelector('.turn');
-if (turn) turn.addEventListener('click', () => {
-  const over = turn.getAttribute('aria-pressed') !== 'true';
-  turn.setAttribute('aria-pressed', over);
-  turn.querySelector('.they').setAttribute('aria-hidden', over); turn.querySelector('.you').setAttribute('aria-hidden', !over);
-});
+// Platform page: practice questions, and the umbrella that grows with the coverage sliders
+const chat = document.querySelector('.oneday .chat');
+if (chat) {
+  const CARDS = [
+    ['“I need to think about it.”', 'Of course. It’s a big decision. What’s the main thing you’d like to think over?'],
+    ['“I already have it through work.”', 'That’s a great start! Do you know what happens to it if you change jobs?'],
+    ['“I can’t afford it.”', 'I understand. What amount would feel comfortable each month?'],
+    ['“Let me talk to my spouse.”', 'Absolutely, this is for both of you. When could the three of us talk together?'],
+  ];
+  const them = chat.querySelector('.them p'), me = chat.querySelector('.me'), say = me.querySelector('p'), dots = say.innerHTML;
+  let at = 0;
+  const pop = el => { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+  chat.querySelector('.reply').addEventListener('click', () => { say.textContent = CARDS[at][1]; pop(me); });
+  chat.querySelector('.another').addEventListener('click', () => { at = (at + 1) % CARDS.length; them.textContent = CARDS[at][0]; say.innerHTML = dots; pop(them.parentElement); });
+}
 const need = document.querySelector('.need');
 if (need) {
-  const usd = n => '$' + n.toLocaleString('en-US'), sum = () => {
-    const [pay, yrs, home] = ['pay', 'yrs', 'home'].map(k => +need.elements[k].value), outs = need.querySelectorAll('output');
+  const usd = n => '$' + n.toLocaleString('en-US'), scene = document.querySelector('.cover .scene'), sum = () => {
+    const [pay, yrs, home] = ['pay', 'yrs', 'home'].map(k => +need.elements[k].value), outs = need.querySelectorAll('output'), total = pay * yrs + home;
     [usd(pay), yrs, usd(home)].forEach((v, i) => { outs[i].textContent = v; });
-    need.querySelector('p b').textContent = usd(pay * yrs + home);
+    scene.querySelector('.amount b').textContent = usd(total);
+    scene.style.setProperty('--u', (.72 + .4 * Math.min(1, Math.sqrt(total / 3e6))).toFixed(3));
   };
   need.addEventListener('input', sum); need.addEventListener('submit', e => e.preventDefault()); sum();
 }
