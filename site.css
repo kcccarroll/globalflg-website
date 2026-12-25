@@ -311,3 +311,4 @@ footer{position:relative;overflow:hidden;padding:58px 0 34px;border-top:0;backgr
 @media(min-width:1001px){.makers .swipe{display:none}}
 @media(max-width:1000px){.makers{padding:64px 0 60px}.makers .wrap{width:100%;max-width:none;margin:0;padding-inline:0}.makers h2,.makers .under{padding-inline:20px}.makers ol{display:flex;margin-top:0;padding:26px 24px 26px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:24px;scrollbar-width:thin;scrollbar-color:#8ba6ee transparent}.makers li{flex:0 0 min(72vw,290px);scroll-snap-align:start}}
 @media(max-width:480px){.makers h2{font-size:38px}.makers .under{font-size:18px}.makers h3{font-size:24px}.makers li p{font-size:17px}}
+.promise h2{padding-bottom:.14em;margin-bottom:-.14em}
