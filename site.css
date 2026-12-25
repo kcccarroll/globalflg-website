@@ -200,6 +200,7 @@ footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px
 @media(max-width:1100px){.stack{padding:28px 18px 24px}.stack h2{font-size:27px}.more{padding:26px;gap:22px}.more img{width:210px}.more h2{font-size:27px}}
 @media(max-width:860px){.asks-in{grid-template-columns:minmax(0,1fr);max-width:640px;margin:auto}.more{flex-direction:column;max-width:640px;margin:28px auto 0;text-align:center}.more img{width:280px}}
 @media(max-width:600px){.asks{padding:26px 0 60px}.asks h1{font-size:min(11.500vw,46px)}.asks-top p{font-size:17.5px;margin-bottom:28px}.asks-in{gap:20px}.stack{padding:26px 12px 22px;border-radius:28px}.stack h2{font-size:25px}.stack summary{gap:11px;padding:10px 12px 10px 9px;font-size:16.5px}.stack summary .ico{width:46px}.stack summary::after{width:28px;height:28px}.stack details p{padding:2px 18px 18px;font-size:16px}.more{border-radius:28px;padding:26px 18px}}
-/* Contact page has no footer: the background fills the screen */
+/* Contact and FAQs pages have no footer: the background fills the screen */
 .contact-page{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}.contact-page main{flex:1;display:flex}.contact-page .helpdesk{flex:1;min-width:0;display:flex;align-items:center}.contact-page .helpdesk>.wrap{flex:none}
 @media(max-width:980px){.contact-page .helpdesk{align-items:flex-start;justify-content:center}}
+.contact-page .asks{flex:1;min-width:0}
