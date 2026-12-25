@@ -302,3 +302,5 @@ footer{position:relative;overflow:hidden;padding:58px 0 34px;border-top:0;backgr
 @media(prefers-reduced-motion:no-preference){.smoke{animation:puffup 5s ease-in-out infinite alternate}.letter{animation:peekout 3s ease-in-out infinite alternate}}@keyframes puffup{to{transform:translate(8px,-14px)}}@keyframes peekout{to{transform:translateX(-7px)}}
 @media(max-width:1180px){.tourit{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px;align-items:start}.house{grid-column:1/-1;grid-row:1;max-width:760px;margin:0 auto}}
 @media(max-width:700px){.homey{padding:72px 0 64px}.tourit{grid-template-columns:minmax(0,1fr);gap:26px}.tourit ul{gap:26px}.house{width:calc(100% + 24px);margin:0 -12px}.spot{transform:scale(1.35)}.spot.lit{transform:scale(1.7)}.tourit li p{font-size:17px}}
+/* Technology box under the house */
+.toolbar .promise{margin-top:50px;margin-bottom:120px}@media(max-width:780px){.toolbar .promise{margin-top:8px;margin-bottom:72px}}
