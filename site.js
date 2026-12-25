@@ -29,3 +29,10 @@ try {
   const ref = new URLSearchParams(location.search).get('ref');
   if (ref && /^[A-Za-z0-9-]{2,30}$/.test(ref)) localStorage.setItem('agentRef', ref);
 } catch (e) {}
+
+// Show or hide the password on the login page
+const peek = document.querySelector('.peek');
+if (peek) peek.addEventListener('click', () => {
+  const box = document.querySelector('#password'), show = box.type === 'password';
+  box.type = show ? 'text' : 'password'; peek.textContent = show ? 'Hide' : 'Show'; peek.setAttribute('aria-pressed', show); box.focus();
+});
