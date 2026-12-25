@@ -62,3 +62,21 @@ if (need) {
   };
   need.addEventListener('input', sum); need.addEventListener('submit', e => e.preventDefault()); sum();
 }
+
+// Privacy Policy and Terms: the section list closes on phones and marks the section being read
+const toc = document.querySelector('.toc');
+if (toc) {
+  const small = matchMedia('(max-width:800px)'), links = [...toc.querySelectorAll('a')], heads = links.map(a => document.querySelector(a.getAttribute('href')));
+  if (small.matches) toc.open = false;
+  const mark = () => {
+    let at = heads.findLastIndex(h => h.getBoundingClientRect().top < 90);
+    if (innerHeight + scrollY >= document.querySelector('.policy').getBoundingClientRect().bottom + scrollY) at = heads.length - 1;
+    const now = links[Math.max(0, at)], old = toc.querySelector('[aria-current]');
+    if (now === old) return;
+    if (old) old.removeAttribute('aria-current');
+    now.setAttribute('aria-current', 'true');
+    if (!small.matches) { const box = toc.querySelector('ol'); box.scrollTop = now.offsetTop - box.offsetTop - box.clientHeight / 2; }
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  toc.addEventListener('click', e => { if (small.matches && e.target.closest('a')) toc.open = false; });
+}
