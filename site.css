@@ -204,3 +204,11 @@ footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px
 .contact-page{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}.contact-page main{flex:1;display:flex}.contact-page .helpdesk{flex:1;min-width:0;display:flex;align-items:center}.contact-page .helpdesk>.wrap{flex:none}
 @media(max-width:980px){.contact-page .helpdesk{align-items:flex-start;justify-content:center}}
 .contact-page .asks{flex:1;min-width:0}
+/* Agent Login button in the top menu */
+.head .btn.enter{position:relative;isolation:isolate;overflow:hidden;gap:11px;padding:7px 20px 7px 8px;border:0;color:#fff;font-weight:700;background:linear-gradient(100deg,#4a70e0,#3a5fd6 35%,#6a4fe0 70%,#4a70e0) 0 0/220% 100%;box-shadow:0 0 0 4px #dbe5ff,0 14px 24px -10px #3f55d8b3;transition:transform .2s,box-shadow .2s,background-position .6s}
+.head .btn.enter::before{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:-45%;width:30%;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:skewX(-20deg)}
+.enter .who{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#ffb09f,#ea5a4c);box-shadow:inset 0 0 0 2px #ffffff73,0 4px 8px -2px #1b1f6b80;transition:transform .3s}.enter .who svg{width:19px;height:19px;fill:#fff}.enter>.i{transition:transform .2s}
+.head .btn.enter:hover{transform:translateY(-2px) scale(1.03);background-position:100% 0;box-shadow:0 0 0 5px #ffd9d0,0 20px 30px -10px #4a4fe0cc}.enter:hover .who{transform:rotate(-10deg) scale(1.1)}.enter:hover>.i{transform:translateX(5px)}.head .btn.enter:focus-visible{outline:3px solid #243d91;outline-offset:6px}
+@media(prefers-reduced-motion:no-preference){.head .btn.enter::before{animation:shine 5s ease-in-out infinite}@keyframes shine{0%,62%{left:-45%}88%,100%{left:125%}}}
+@media(prefers-reduced-motion:reduce){.head .btn.enter,.enter .who,.enter>.i{transition:none;transform:none!important}}
+@media(max-width:980px){.head .btn.enter{align-self:center;margin:10px 4px 4px}}
