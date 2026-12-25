@@ -15,15 +15,33 @@ const ENROLL_URL = '';
   const step = n => $(`[data-step=${n}]`);
   let at = 0;
 
+  // The photo and words beside the form, one for each step
+  const tales = {
+    about: [0, 'Your future starts here!', 'Five quick steps to launch your agency.'],
+    license: [1, 'Everyone starts somewhere.', 'Licensed or brand new, there’s a place for you here.'],
+    licensed: [2, 'You bring the experience.', 'We’ll bring the tools, training and support.'],
+    new: [2, 'We’ll be right beside you.', 'You’ll have real people to guide you along the way.'],
+    sign: [3, 'Protect what matters most.', 'Families everywhere need someone like you.'],
+    check: [4, 'You’re almost there!', 'One last look and you’re done.'],
+    done: [4, 'Welcome to FreedomLife!', 'We can’t wait to meet you.']
+  };
+  const story = name => {
+    const [n, title, text] = tales[name], tale = document.querySelector('.tale');
+    tale.querySelectorAll('img').forEach((img, k) => img.classList.toggle('on', k === n));
+    tale.querySelector('b').textContent = title;
+    tale.querySelector('p').textContent = text;
+  };
+
   const show = (i, focus = true) => {
     at = i;
     const steps = path(), name = steps[at];
     form.querySelectorAll('fieldset').forEach(f => { f.hidden = f.dataset.step !== name; });
     msg.textContent = '';
     $('.count').textContent = `Step ${at + 1} of ${steps.length}`;
-    $('.bar i').style.width = `${(at + 1) / steps.length * 100}%`;
+    form.querySelectorAll('.miles li').forEach((li, n) => { li.className = n < at ? 'past' : n === at ? 'here' : ''; });
+    story(name);
     $('[data-back]').hidden = at === 0;
-    $('[data-next]').textContent = name === 'check' ? 'Submit' : 'Continue';
+    $('[data-next] span').textContent = name === 'check' ? 'Submit' : 'Continue';
     if (name === 'sign') el('signed').value = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     if (name === 'check') summary();
     if (focus) { step(name).querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
@@ -38,13 +56,25 @@ const ENROLL_URL = '';
   };
 
   const finish = () => {
-    form.querySelectorAll('fieldset,.bar,.count,.nav,.login-msg').forEach(e => { e.hidden = true; });
+    form.querySelectorAll('fieldset,.miles,.count,.nav,.login-msg').forEach(e => { e.hidden = true; });
     $('.finish h1').textContent = `Thank you, ${el('first').value}!`;
     const steps = [['We’ll call you', 'Someone from our team will get in touch to welcome you and answer questions.'],
       licensed() ? ['Get contracted', 'We’ll help you set up a contract with each carrier you want to sell for.'] : ['Get licensed', 'We’ll help you get started on your life insurance license.'],
       ['Train and start selling', 'Work through your training with an experienced agent to guide you.']];
     $('.next').replaceChildren(...steps.map(([t, d]) => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = t; li.append(b, d); return li; }));
     $('.finish').hidden = false;
+    story('done');
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      const party = Object.assign(document.createElement('div'), { className: 'yay' });
+      party.setAttribute('aria-hidden', 'true');
+      for (let n = 0; n < 70; n++) {
+        const bit = document.createElement('i');
+        bit.style.cssText = `left:${Math.random() * 100}%;background:${['#4a70e0', '#ff8a78', '#f7bb3c', '#35c46f', '#8fb2ff'][n % 5]};animation-delay:${Math.random() * 1.2}s;animation-duration:${2.4 + Math.random() * 1.8}s;--spin:${Math.round(Math.random() * 900 - 450)}deg`;
+        party.append(bit);
+      }
+      document.body.append(party);
+      setTimeout(() => party.remove(), 6000);
+    }
     $('.finish h1').focus({ preventScroll: true }); scrollTo({ top: 0 });
   };
   let id, sending = false;
@@ -54,7 +84,7 @@ const ENROLL_URL = '';
     if (sending) return;
     sending = true;
     msg.textContent = '';
-    $('[data-next]').textContent = 'Sending…';
+    $('[data-next] span').textContent = 'Sending…';
     id = id || crypto.randomUUID(); // the same id on a retry, so nobody is enrolled twice
     const v = n => el(n).value.trim(), yes = licensed(), list = n => [...form.querySelectorAll(`[name=${n}]:checked`)].map(i => i.value);
     const row = {
@@ -70,7 +100,7 @@ const ENROLL_URL = '';
       finish();
     } catch (e) {
       msg.textContent = 'We couldn’t send your enrollment. Please try again, or call (800) 421-2041.';
-      $('[data-next]').textContent = 'Submit';
+      $('[data-next] span').textContent = 'Submit';
     }
     sending = false;
   };
