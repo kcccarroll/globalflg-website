@@ -243,3 +243,6 @@ footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px
 @media(max-width:480px){.miles{font-size:0}.miles i{width:40px;height:40px;margin-bottom:0}.miles li+li::before{top:18px;right:calc(50% + 24px);width:calc(100% - 48px)}.trail .enroll .count{margin-top:14px}}
 /* Agent Backoffice picture on the Platform page */
 .tech-bo .bo img{display:block;width:100%;height:auto}
+/* Shield photo on the Platform page */
+.human.shielded{width:100%;max-width:470px;margin:0 auto}.aegis{display:block;width:100%;height:auto;overflow:visible}.aegis .glow{filter:drop-shadow(0 22px 26px #243d9140)}.aegis text{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;text-anchor:middle;fill:#fff}.human.shielded .h1i{top:6px;right:-24px}.human.shielded .h2i{bottom:34%;left:-24px}
+@media(max-width:980px){.human.shielded{margin:16px auto 10px}}@media(max-width:700px){.human.shielded{max-width:min(400px,calc(100% - 20px))}.human.shielded .h1i{top:0;right:-12px}.human.shielded .h2i{left:-12px}}
