@@ -213,13 +213,13 @@ footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px
 @media(prefers-reduced-motion:reduce){.head .btn.enter,.enter .who,.enter>.i{transition:none;transform:none!important}}
 @media(max-width:980px){.head .btn.enter{align-self:center;margin:10px 4px 4px}}
 /* Contact Us Today button on the FAQs page */
-.more .btn.fun{position:relative;isolation:isolate;overflow:hidden;gap:16px;padding:9px 9px 9px 28px;border:0;color:#fff;font-size:18px;font-weight:700;white-space:nowrap;background:linear-gradient(100deg,#4a70e0,#3a5fd6 35%,#6a4fe0 70%,#4a70e0) 0 0/220% 100%;box-shadow:0 0 0 5px #dbe5ff,0 18px 28px -12px #3f55d8b3;transition:transform .2s,box-shadow .2s,background-position .6s}
-.fun::before{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:-45%;width:28%;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:skewX(-20deg)}
-.go-on{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#ffb09f,#ea5a4c);box-shadow:inset 0 0 0 2px #ffffff73,0 4px 8px -2px #1b1f6b80;transition:transform .3s}.go-on .i{width:20px;height:20px;stroke-width:2.8}
-.more .btn.fun:hover{transform:translateY(-3px) scale(1.04);background-position:100% 0;box-shadow:0 0 0 6px #ffd9d0,0 24px 34px -12px #4a4fe0cc}.fun:hover .go-on{transform:scale(1.12)}.more .btn.fun:focus-visible{outline:3px solid #243d91;outline-offset:7px}
-@media(prefers-reduced-motion:no-preference){.fun::before{animation:shine 5s ease-in-out infinite}.go-on .i{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(4px)}}}
-@media(prefers-reduced-motion:reduce){.more .btn.fun,.go-on{transition:none;transform:none!important}}
-@media(max-width:1100px){.more .btn.fun{font-size:16px;gap:12px;padding:7px 7px 7px 20px}.go-on{width:38px;height:38px}}
-@media(max-width:860px){.more .btn.fun{margin:4px 0 6px;font-size:18px;gap:16px;padding:9px 9px 9px 28px}.go-on{width:44px;height:44px}}
+.more .btn.fun{gap:12px;padding:15px 24px 15px 20px;border:0;border-radius:20px;color:#1c2a66;font-size:18px;font-weight:700;white-space:nowrap;background:linear-gradient(180deg,#ffdf80,#fbb62b);box-shadow:inset 0 0 0 2px #ffffff80,0 7px 0 #cf8a10,0 20px 24px -8px #b9780a73;transform:translateY(-3px);transition:transform .15s,box-shadow .15s}
+.chatty{flex:none;width:32px;height:30px;filter:drop-shadow(0 2px 2px #a8690066);transform-origin:30% 90%}.fun .i{width:20px;height:20px;stroke-width:2.8;transition:transform .2s}
+.more .btn.fun:hover{background:linear-gradient(180deg,#ffe89c,#ffc445);transform:translateY(-6px) rotate(-1.5deg);box-shadow:inset 0 0 0 2px #ffffff99,0 10px 0 #cf8a10,0 26px 28px -8px #b9780a80}.fun:hover .i{transform:translateX(5px)}
+.more .btn.fun:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #ffffff80,0 1px 0 #cf8a10,0 8px 12px -6px #b9780a73}.more .btn.fun:focus-visible{outline:3px solid #243d91;outline-offset:10px}
+@media(prefers-reduced-motion:no-preference){.chatty{animation:chatty 4s ease-in-out infinite}@keyframes chatty{0%,70%,100%{transform:none}76%,88%{transform:rotate(-12deg) scale(1.08)}82%,94%{transform:rotate(10deg) scale(1.08)}}}
+@media(prefers-reduced-motion:reduce){.more .btn.fun,.fun .i{transition:none}}
+@media(max-width:1100px){.more .btn.fun{font-size:16px;gap:9px;padding:13px 17px 13px 15px}}
+@media(max-width:860px){.more .btn.fun{margin:6px 0 8px;font-size:18px;gap:12px;padding:15px 24px 15px 20px}}
 @media(min-width:861px) and (max-width:960px){.more h2{font-size:23px}.more img{width:180px}}
-@media(max-width:360px){.more .btn.fun{font-size:16px;gap:12px;padding-left:22px}}
+@media(max-width:360px){.more .btn.fun{font-size:16px;gap:9px;padding:14px 16px 14px 14px}}
