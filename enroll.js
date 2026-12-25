@@ -15,19 +15,18 @@ const ENROLL_URL = '';
   const step = n => $(`[data-step=${n}]`);
   let at = 0;
 
-  // The photo and words beside the form, one for each step
+  // The words above the form, one set for each step
   const tales = {
-    about: [0, 'Your future starts here!', 'Five quick steps to launch your agency.'],
-    license: [1, 'Everyone starts somewhere.', 'Licensed or brand new, there’s a place for you here.'],
-    licensed: [2, 'You bring the experience.', 'We’ll bring the tools, training and support.'],
-    new: [2, 'We’ll be right beside you.', 'You’ll have real people to guide you along the way.'],
-    sign: [3, 'Protect what matters most.', 'Families everywhere need someone like you.'],
-    check: [4, 'You’re almost there!', 'One last look and you’re done.'],
-    done: [4, 'Welcome to FreedomLife!', 'We can’t wait to meet you.']
+    about: ['Your future starts here!', 'Five quick steps to launch your agency.'],
+    license: ['Everyone starts somewhere.', 'Licensed or brand new, there’s a place for you here.'],
+    licensed: ['You bring the experience.', 'We’ll bring the tools, training and support.'],
+    new: ['We’ll be right beside you.', 'You’ll have real people to guide you along the way.'],
+    sign: ['Protect what matters most.', 'Families everywhere need someone like you.'],
+    check: ['You’re almost there!', 'One last look and you’re done.'],
+    done: ['Welcome to FreedomLife!', 'We can’t wait to meet you.']
   };
   const story = name => {
-    const [n, title, text] = tales[name], tale = document.querySelector('.tale');
-    tale.querySelectorAll('img').forEach((img, k) => img.classList.toggle('on', k === n));
+    const [title, text] = tales[name], tale = document.querySelector('.tale');
     tale.querySelector('b').textContent = title;
     tale.querySelector('p').textContent = text;
   };
