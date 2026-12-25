@@ -314,3 +314,4 @@ footer{position:relative;overflow:hidden;padding:58px 0 34px;border-top:0;backgr
 .promise h2{padding-bottom:.14em;margin-bottom:-.14em}
 /* One Day: the evening fades to white, the same way the morning fades in */
 .oneday{padding-bottom:210px;background:linear-gradient(#fff0,#fff) bottom/100% 170px no-repeat,linear-gradient(#fff 0,#ffeee4 127px,#fff1e6 24%,#e3edff 44%,#dce9ff 55%,#ffeccb 72%,#f3dcf0 83%,#dcd3fb 91%)}.moon{bottom:178px}@media(max-width:1100px){.oneday{padding-bottom:170px}.moon{bottom:128px}}@media(max-width:480px){.moon{bottom:122px}}
+@media(max-width:700px){footer .cols{grid-template-columns:1.4fr 1fr 1fr}footer .cols>div:not(:first-child) a{white-space:nowrap}}
