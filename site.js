@@ -36,3 +36,20 @@ if (peek) peek.addEventListener('click', () => {
   const box = document.querySelector('#password'), show = box.type === 'password';
   box.type = show ? 'text' : 'password'; peek.textContent = show ? 'Hide' : 'Show'; peek.setAttribute('aria-pressed', show); box.focus();
 });
+
+// Platform page: the practice card that turns over, and the coverage sliders
+const turn = document.querySelector('.turn');
+if (turn) turn.addEventListener('click', () => {
+  const over = turn.getAttribute('aria-pressed') !== 'true';
+  turn.setAttribute('aria-pressed', over);
+  turn.querySelector('.they').setAttribute('aria-hidden', over); turn.querySelector('.you').setAttribute('aria-hidden', !over);
+});
+const need = document.querySelector('.need');
+if (need) {
+  const usd = n => '$' + n.toLocaleString('en-US'), sum = () => {
+    const [pay, yrs, home] = ['pay', 'yrs', 'home'].map(k => +need.elements[k].value), outs = need.querySelectorAll('output');
+    [usd(pay), yrs, usd(home)].forEach((v, i) => { outs[i].textContent = v; });
+    need.querySelector('p b').textContent = usd(pay * yrs + home);
+  };
+  need.addEventListener('input', sum); need.addEventListener('submit', e => e.preventDefault()); sum();
+}
