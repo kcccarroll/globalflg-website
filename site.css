@@ -321,3 +321,4 @@ footer{padding-bottom:52px}@media(max-width:700px){footer{padding-bottom:40px}}
 @media(max-width:780px){.greats{margin:64px 0 80px;padding:42px 24px 26px}.greats h2{font-size:clamp(22px,7.1vw,40px)}.greats .btn{margin-top:22px}}
 @media(max-width:380px){.greats{padding-inline:14px}.greats .btn{padding-inline:16px;font-size:15px}}
 .hero h1 span{white-space:nowrap}.hero .lead{max-width:none;font-size:clamp(18px,1.55vw,22px);line-height:1.5;text-wrap:balance}
+.path h3{text-align:center}
