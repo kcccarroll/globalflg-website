@@ -4,6 +4,8 @@
 // Reply 2xx when saved. The endpoint must validate every field and allow this site's origin (CORS). Never put a secret key in this file.
 // While CONTACT_URL is empty, Send Message opens the visitor's own email app with the message filled in. Nothing is stored by this site.
 const CONTACT_URL = '';
+// Every message from both contact forms goes to this address.
+const CONTACT_EMAIL = 'kevin@freedompath.com';
 (() => {
   const form = document.querySelector('.write, .talkform'), msg = form.querySelector('.write-msg'), btn = form.querySelector('button');
   const v = n => form.elements[n].value.trim();
@@ -13,7 +15,7 @@ const CONTACT_URL = '';
     e.preventDefault();
     if (v('website') || btn.disabled) return; // hidden field that only spam programs fill in
     for (const n of [...names, 'message']) if (!v(n)) { form.elements[n].value = ''; return form.reportValidity(); }
-    const to = form.elements.subject.selectedOptions[0].dataset.to || 'Agents@GlobalFLG.com';
+    const to = CONTACT_EMAIL;
     const row = { name: names.map(v).join(' '), email: v('email'), phone: v('phone'), subject: v('subject'), message: v('message'), send_to: to, referring_agent: window.agentRef ? window.agentRef() : '' };
     if (!CONTACT_URL) {
       const body = `${row.message}\n\n${row.name}\n${row.email}${row.phone ? '\n' + row.phone : ''}`.replace(/\r?\n/g, '\r\n');
