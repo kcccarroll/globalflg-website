@@ -80,22 +80,3 @@ if (toc) {
   addEventListener('scroll', mark, { passive: true }); mark();
   toc.addEventListener('click', e => { if (small.matches && e.target.closest('a')) toc.open = false; });
 }
-
-// Opportunity page: the house lights up one room at a time, or the room someone points to
-const tour = document.querySelector('.tourit');
-if (tour) {
-  const light = n => {
-    tour.classList.toggle('touring', !!n);
-    tour.querySelectorAll('[data-n]').forEach(e => e.classList.toggle('lit', e.dataset.n === String(n)));
-    tour.querySelectorAll('li').forEach(e => e.querySelector('button').setAttribute('aria-pressed', e.dataset.n === String(n)));
-  };
-  let n = 0, timer = 0;
-  const stop = () => { clearInterval(timer); timer = -1; };
-  const pick = e => { const at = e.target.closest('[data-n]'); if (at) { stop(); light(at.dataset.n); } };
-  ['pointermove', 'click', 'focusin'].forEach(k => tour.addEventListener(k, pick));
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) new IntersectionObserver(([v]) => {
-    if (timer === -1) return;
-    clearInterval(timer); timer = 0;
-    if (v.isIntersecting) timer = setInterval(() => light(n = n % 8 + 1), 2600);
-  }, { threshold: .3 }).observe(tour.querySelector('.house'));
-}
